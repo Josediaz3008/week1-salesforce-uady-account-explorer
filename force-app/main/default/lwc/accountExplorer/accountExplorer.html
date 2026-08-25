@@ -1,0 +1,32 @@
+<template>
+    <lightning-card title="Account Explorer" icon-name="standard:account">
+        <div class="slds-var-p-horizontal_medium slds-var-p-bottom_small">
+            <lightning-input
+                type="search"
+                label="Search Accounts"
+                placeholder="Search by name, industry, or phone"
+                onchange={handleSearch}>
+            </lightning-input>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative slds-var-p-around_large">
+                <lightning-spinner alternative-text="Loading Accounts" size="medium"></lightning-spinner>
+            </div>
+        </template>
+        <template lwc:elseif={error}>
+            <p class="slds-var-p-around_medium slds-text-color_error">{error}</p>
+        </template>
+        <template lwc:elseif={hasAccounts}>
+            <lightning-datatable
+                key-field="Id"
+                data={filteredAccounts}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </template>
+        <template lwc:else>
+            <p class="slds-var-p-around_medium slds-text-align_center">{emptyMessage}</p>
+        </template>
+    </lightning-card>
+</template>
