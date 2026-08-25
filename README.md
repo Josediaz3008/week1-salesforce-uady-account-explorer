@@ -13,7 +13,7 @@ This project contains two Account Explorer applications. The Salesforce Lightnin
 
 ## Project structure
 
-- `force-app/` - Salesforce DX metadata, Apex controller, Apex test, LWC, and Lightning App Page.
+- `salesforce/` - standalone Salesforce DX project with `force-app/`, `config/`, `manifest/`, `.forceignore`, and `sfdx-project.json`.
 - `react/` - local React Account Explorer.
 - `screenshots/` - real verification screenshots.
 - `react/src/data/Account_Sample_Data.json` - the provided data source used only by React.
@@ -26,9 +26,10 @@ This project contains two Account Explorer applications. The Salesforce Lightnin
 
 ## Salesforce setup and verification
 
-Check the authenticated org and retrieve Accounts:
+Run Salesforce commands from the Salesforce DX project directory. Check the authenticated org and retrieve Accounts:
 
 ```powershell
+Set-Location salesforce
 sf org display --target-org jDiaz
 sf data query --target-org jDiaz --query "SELECT Id, Name, Industry, Phone FROM Account ORDER BY Name LIMIT 10"
 ```
@@ -43,6 +44,8 @@ sf project deploy start --source-dir force-app --target-org jDiaz --test-level R
 After deployment, open **Account Explorer** from the App Launcher. The component displays real Account records, supports a search across name, industry, and phone, and includes loading, error, and empty states.
 
 ## React application
+
+Run React commands from the repository root:
 
 ```powershell
 Set-Location react
